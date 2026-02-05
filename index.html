@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail Investissement – DEMO Académique</title>
+
+<style>
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --primary:#1e3a8a;
+  --accent:#7c3aed;
+  --muted:#6b7280;
+  --warning:#b45309;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial;
+  background:var(--bg);
+  color:#0f172a;
+}
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:20px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  background:var(--primary);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:14px;
+  font-weight:700;
+}
+.demo{
+  background:#fff3cd;
+  color:#92400e;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+}
+.layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+  margin-top:25px;
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,.06);
+}
+.small{font-size:13px;color:var(--muted)}
+.balance{
+  font-size:28px;
+  font-weight:800;
+  margin-top:6px;
+}
+.button{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:12px;
+}
+.button.secondary{
+  background:#e5e7eb;
+  color:#111;
+}
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;
+}
+.kpi{
+  background:#fff;
+  padding:18px;
+  border-radius:16px;
+  box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+.progress{
+  height:10px;
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.progress-bar{
+  height:100%;
+  width:80%;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+th,td{
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid #e5e7eb;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.modal-content{
+  background:#fff;
+  padding:24px;
+  border-radius:20px;
+  max-width:420px;
+  width:90%;
+}
+.footer{
+  margin-top:30px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">Banque d’investissement</div>
+  <div class="demo">Portail</div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="card">
+    <h3>Contrôles</h3>
+    <div class="small">Utilisateur :</div>
+    <div style="font-weight:700;margin-top:4px">
+      Lydie Joseph-Auguste
+    </div>
+
+    <button class="button" onclick="openWithdraw()">
+      Retrait
+    </button>
+    <button class="button secondary">
+      Voir investissements
+    </button>
+
+    <div class="small" style="margin-top:14px">Solde actuel</div>
+    <div class="balance">30 000 €</div>
+
+    <div class="small" style="margin-top:10px">
+      Statut :
+      <span style="color:var(--warning);font-weight:700">
+        Compte non activé 
+      </span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h4>Informations personnelles</h4>
+
+    <div class="small">IBAN (masqué)</div>
+    <div style="font-weight:700;margin-top:4px">
+      FR76 **** **** **** **** 4695
+    </div>
+
+    <div class="small" style="margin-top:12px">Téléphone (masqué)</div>
+    <div style="font-weight:700;margin-top:4px">
+      +33 6 ** ** ** 62
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+  <div class="card">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="small">Capital investi</div>
+        <div style="font-weight:800;font-size:20px">9 800 €</div>
+      </div>
+      <div class="kpi">
+        <div class="small">Retour estimé</div>
+        <div style="font-weight:800;font-size:20px">48 000 €</div>
+      </div>
+      <div class="kpi">
+        <div class="small">Gains nets</div>
+        <div style="font-weight:800;font-size:20px">38 200 €</div>
+      </div>
+      <div class="kpi">
+        <div class="small">Solde actuel</div>
+        <div style="font-weight:800;font-size:20px">30 000 €</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="small">Progrès vers objectif</div>
+      <div class="progress">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Historique</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Montant</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-12-08</td>
+          <td>Vérification</td>
+          <td>12 000 €</td>
+          <td>En attente</td>
+        </tr>
+        <tr>
+          <td>2025-12-05</td>
+          <td>Crédit rendement</td>
+          <td>2 857 €</td>
+          <td>Approuvé</td>
+        </tr>
+        <tr>
+          <td>2025-12-01</td>
+          <td>Investissement principal</td>
+          <td>9 800 €</td>
+          <td>Confirmé</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+</div>
+
+<div class="footer"> 
+Aucune transaction n’est possible.
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="withdrawModal">
+  <div class="modal-content">
+    <h3 style="color:#b45309;">Compte non activé</h3>
+
+    <p style="margin-top:10px;font-size:14px;color:#6b7280;">
+      Veuillez activer votre compte avant d’effectuer un retrait.
+    </p>
+
+    <button class="button" onclick="closeWithdraw()" 
+      style="margin-top:16px;">
+      Fermer
+    </button>
+  </div>
+</div>
+
+<script>
+function openWithdraw(){
+  document.getElementById('withdrawModal').style.display='flex';
+}
+function closeWithdraw(){
+  document.getElementById('withdrawModal').style.display='none';
+}
+</script>
+
+
+</body>
+</html>
